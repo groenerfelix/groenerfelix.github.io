@@ -30,12 +30,10 @@ export function LandingPage({
         <section className="space-y-8">
           <div className="space-y-8">
             <h2 className="mt-16 mb-6 text-center text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl md:mt-32 md:mb-8">
-              Selected project stories across LLM systems, research tools, and
-              data-rich UX
+              I design complex systems to be useful, intuitive, and delightful to work with
             </h2>
             <p className="mx-auto max-w-4xl text-center text-xl tracking-tight text-balance text-muted-foreground sm:text-2xl">
-              I build full-stack products that make complex systems useful, intuitive,
-              and delightful to work with.
+              The following featured project stories showcase my work across LLM systems, research tools, and data-rich UX.
             </p>
             <StackLogoRow />
 

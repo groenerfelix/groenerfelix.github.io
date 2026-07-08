@@ -80,9 +80,10 @@ export function FeaturedWorkRow({
   story: FeaturedStory
 }) {
   const { metadata } = story
-  const firstMedium = metadata.media[0]
+  const featuredMedium =
+    metadata.media[metadata.featuredMediaIndex ?? 0] ?? metadata.media[0]
 
-  if (!firstMedium) {
+  if (!featuredMedium) {
     return null
   }
 
@@ -121,7 +122,7 @@ export function FeaturedWorkRow({
       </div>
       <div>
         <Separator className="max-w-[90%] mx-auto mb-1"/>
-        <FeaturedMedia medium={firstMedium} />
+        <FeaturedMedia medium={featuredMedium} />
       </div>
     </article>
   )

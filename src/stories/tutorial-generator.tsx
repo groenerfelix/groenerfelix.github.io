@@ -13,6 +13,7 @@ export const projectData: StoryMetadata = {
   date: "2025",
   projectId: "tutorial-generator",
   tags: ["LLM systems", "Learning engineering", "Automated UX", "Prompt engineering"],
+  featuredMediaIndex: 2,
   media: [
     {
       filepath: "/images/tutorial-generator-demo-2.mp4",

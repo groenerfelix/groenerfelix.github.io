@@ -14,6 +14,7 @@ export const projectData: StoryMetadata = {
   date: "2026",
   projectId: "zotero-explorer",
   tags: ["LLM systems", "AI for research", "UX engineering"],
+  featuredMediaIndex: 1,
   media: [
     {
       filepath: "/images/zotero-explorer-demo-1.mp4",

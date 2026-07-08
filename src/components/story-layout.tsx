@@ -26,6 +26,7 @@ export type StoryMetadata = {
   projectId: string
   tags: string[]
   media: StoryMedium[]
+  featuredMediaIndex?: number
   links?: StoryLink[]
 }
 

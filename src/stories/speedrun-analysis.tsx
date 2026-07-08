@@ -13,6 +13,7 @@ export const projectData: StoryMetadata = {
   date: "2026",
   projectId: "speedrun-analysis",
   tags: ["Data visualization", "Data analysis", "UX engineering"],
+  featuredMediaIndex: 0,
   media: [
     {
       filepath: "/images/eyespy-demo-1.mp4",
