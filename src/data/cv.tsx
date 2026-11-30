@@ -4,7 +4,7 @@ import { LinkButton } from "@/components/ui/button"
 
 export const cvDownloadLink: SocialLink = {
   label: "CV PDF",
-  href: "/cv_felix_groener_2026_05.pdf",
+  href: "/cv_felix_groener_2026_12.pdf",
   logo: Download,
 }
 
