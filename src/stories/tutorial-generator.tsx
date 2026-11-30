@@ -8,8 +8,8 @@ import {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const projectData: StoryMetadata = {
-  title: "Leveraging LLMs for interactive tutorial websites",
-  description: "How can AI generate education experiences that are interactive rather than passive?",
+  title: "Giving LLM pipelines the tools to verify their own work",
+  description: "A LangGraph loop using Playwright to evaluate automatically generated interactive tutorial pages.",
   date: "2025",
   projectId: "tutorial-generator",
   tags: ["LLM systems", "Learning engineering", "Automated UX", "Prompt engineering"],

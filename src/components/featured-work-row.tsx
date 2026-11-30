@@ -72,13 +72,16 @@ export function FeaturedWorkRow({
   }
 
   return (
-    <article className="space-y-10 border-t border-border py-16 md:space-y-16 md:py-34">
+    <section
+      className="space-y-10 border-t border-border py-16 md:space-y-16 md:py-34"
+      id={story.slug}
+    >
       <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
         <div className="space-y-5">
           <div className="space-y-3">
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {metadata.title}
-            </h3>
+            </h2>
           </div>
         </div>
 
@@ -108,6 +111,6 @@ export function FeaturedWorkRow({
         <Separator className="mx-auto mb-1 max-w-[90%]" />
         <FeaturedMedia medium={featuredMedium} />
       </div>
-    </article>
+    </section>
   )
 }

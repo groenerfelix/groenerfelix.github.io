@@ -1,5 +1,4 @@
 import {
-  StoryDetails,
   StoryFrame,
   StoryMedia,
   StorySection,
@@ -120,44 +119,6 @@ export function ZoteroExplorerStory() {
           The desired LLM can be selected and tools can be toggled on and off.
         </p>
       </StorySection>
-
-
-      <StoryDetails
-        title="Technical details"
-      >
-        <p>
-          This app was built with my default stack:
-        </p>
-        <ul className="list-disc pl-5">
-          <li>
-            Python backend with FastAPI
-          </li>
-          <li>
-            TypeScript frontend with React in Vite
-          </li>
-          <li>
-            Styling with Tailwind CSS and Shadcn UI components; animated with Framer Motion
-          </li>
-          <li>
-            Local SQLite database for a mirror of the Zotero metadata and for the article full texts (FTS5)
-          </li>
-        </ul>
-
-        <p>
-          With this project I also tried out some new tech:
-        </p>
-        <ul className="list-disc pl-5">
-          <li>
-            The agent uses OpenAI's agent SDK
-          </li>
-          <li>
-            I switched from managed Zotero hosting to my own WebDAV server for syncing original files
-          </li>
-          <li>
-            The read-only tools are exposed via a private MCP to be used in my other projects
-          </li>
-        </ul>
-      </StoryDetails>
 
     </StoryFrame>
   )
