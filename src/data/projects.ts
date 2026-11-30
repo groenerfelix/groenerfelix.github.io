@@ -136,7 +136,12 @@ export const projects: ProjectEntry[] = [
     projectType: "Under Review",
     authors: "F. Gröner and E.K. Chiou",
     firstAuthor: true,
-    links: [],
+    links: [
+      {
+        label: "Preprint",
+        href: "https://doi.org/10.48550/arXiv.2606.16778",
+      },
+    ],
   },
   {
     id: "expertise-in-human-ai-interaction",
@@ -144,7 +149,7 @@ export const projects: ProjectEntry[] = [
     year: 2026,
     type: "publication",
     summary:
-      "A book chapter in preparation on how expertise should shape study design and interpretation in human-AI interaction research.",
+    "How expertise should shape study design and interpretation when building synthetic test environments for human-AI research.",
     keywords: ["Human-AI", "Expertise"],
     projectType: "In Preparation",
     authors: "F. Gröner, M.V. Mancenido, and E.K. Chiou",
@@ -207,6 +212,27 @@ export const projects: ProjectEntry[] = [
         href: "https://github.com/groenerfelix/tutorial-generator-v2",
       },
     ],
+  },
+  {
+    id: "validating-trust-constructs-llm-participants",
+    title:
+      "Validating trust constructs and scales in LLM-driven synthetic participants",
+    year: 2026,
+    type: "publication",
+    summary:
+      "Tests whether established trust constructs and scales hold when participants are LLM-driven synthetic agents.",
+    keywords: [
+      "LLMs",
+      "Trust",
+      "Synthetic Participants",
+      "Measurement Validity",
+      "Generative AI",
+      "Psychology",
+    ],
+    projectType: "In Preparation",
+    authors: "F. Gröner and E.K. Chiou",
+    firstAuthor: true,
+    links: [],
   },
   {
     id: "validity-of-llm-simulations",
@@ -337,6 +363,28 @@ export const projects: ProjectEntry[] = [
     links: [],
     publication_info:
       "2026 IEEE Conference on Cognitive and Computational Aspects of Situation management (CogSIMA), March 9-12, Tempe, AZ",
+  },
+  {
+    id: "llm-likeness",
+    title:
+      "What degree of likeness is needed to support conclusions drawn from LLM-simulated participants in psychological research?",
+    year: 2026,
+    type: "publication",
+    summary:
+      "Proposes two dimensions of verification that could establish the validity of LLM-simulated participants in psychological research.",
+    keywords: [
+      "LLMs",
+      "Simulations",
+      "Agents",
+      "Synthetic Participants",
+      "Generative AI",
+      "Psychology",
+    ],
+    projectType: "Talk",
+    authors: "F. Gröner",
+    firstAuthor: true,
+    links: [],
+    publication_info: "Symposium: In the Likeness of a Human Mind: Human Reflections on AI, February 5, Mesa, AZ",
   },
   {
     id: "engineering-approaches-human-llm-interaction-poster",

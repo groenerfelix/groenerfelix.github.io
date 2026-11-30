@@ -13,9 +13,9 @@ export const educationEntries: TimelineEntry[] = [
     id: "phd-human-systems-engineering",
     title: "Ph.D. Human Systems Engineering",
     org: "Arizona State University, USA",
-    timespan: ["2023", "Fall 2026*"],
+    timespan: ["2023", "Spring 2027*"],
     bullets: [
-      "* Expected graduation in November 2026",
+      "* Expected graduation in April 2027",
       "Status: Ph.D. candidate | GPA: 4.0",
       <span>
         Committee:{" "}
@@ -31,7 +31,7 @@ export const educationEntries: TimelineEntry[] = [
           Nancy J. Cooke
         </LinkButton>
       </span>,
-      "Dissertation: Validating LLM-simulated synthetic participants for Human Factors research",
+      "Dissertation: Evaluating construct and measurement validity of trust in LLM-simulated participants in psychological research.",
     ],
     keywords: [
       "User-Centered Design",
@@ -93,6 +93,7 @@ export const workEntries: TimelineEntry[] = [
     bullets: [
       "Developed a capstone class on full-stack web development",
       "Co-authored a handbook for students",
+      "Served as instructor in multiple introductory classes"
     ],
     keywords: [
       "Full-Stack Web Development",
@@ -103,7 +104,7 @@ export const workEntries: TimelineEntry[] = [
   {
     id: "graduate-research-assistant-2025",
     title: "Graduate Research Assistant",
-    org: "Arizona State University Polytechnic School",
+    org: "ADAPT Lab, Arizona State University",
     timespan: ["2025", "2025"],
     bullets: [
       "Conducted literature reviews",
@@ -141,8 +142,8 @@ export const workEntries: TimelineEntry[] = [
     keywords: ["Python", "Raspberry Pi", "Teaching"],
   },
   {
-    id: "graduate-research-assistant-ulm",
-    title: "Graduate Research Assistant",
+    id: "undergrad-research-assistant-ulm",
+    title: "Undergraduate Research Assistant",
     org: "Human Factors at Ulm University, Germany",
     timespan: ["2022", "2023"],
     bullets: [
