@@ -107,6 +107,15 @@
   input {
     @apply outline-none;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    @apply rounded-sm ring-[3px] ring-ring/50;
+  }
 }
 
 @utility perspective-distant {

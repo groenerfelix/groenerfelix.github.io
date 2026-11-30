@@ -3,6 +3,7 @@ import { useId, useState, type ComponentProps, type ReactNode } from "react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { Entrance } from "@/components/entrance"
+import { LazyVideo } from "@/components/lazy-video"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { cn, easeOut, getAvifSource, useReducedMotion } from "@/lib/utils"
@@ -110,24 +111,21 @@ export function StoryMedia({
   return (
     <figure className={cn("space-y-3", className)}>
       {medium.filepath.endsWith(".mp4") ? (
-        <video
-          aria-label={medium.alt}
-          autoPlay
-          className="aspect-video w-full rounded-md border border-border object-cover object-top"
-          loop
-          muted
-          playsInline
-        >
-          <source src={medium.filepath} type="video/mp4" />
-        </video>
+        <LazyVideo
+          alt={medium.alt}
+          className="rounded-md border border-border"
+          src={medium.filepath}
+        />
       ) : (
         <picture className="block overflow-hidden rounded-md border border-border">
           {avifSource ? <source srcSet={avifSource} type="image/avif" /> : null}
           <img
             alt={medium.alt}
             className="aspect-video w-full object-cover object-top"
+            height={720}
             loading={priority ? "eager" : "lazy"}
             src={medium.filepath}
+            width={1280}
           />
         </picture>
       )}

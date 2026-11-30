@@ -17,16 +17,16 @@ export const projectData: StoryMetadata = {
   media: [
     {
       filepath: "/images/eyespy-demo-1.mp4",
-      alt: "Demo video 1",
+      alt: "EyeSpy player lookup with aggregate statistics and secondary plot tabs",
       caption:
-        "Looking up a player shows aggregate statistics with secondary plots stored away into other tabs. Fun microinteractions make the app memorable."
+        "Looking up a player shows aggregate statistics with secondary plots stored away into other tabs. Fun microinteractions make the app memorable.",
     },
     {
       filepath: "/images/eyespy-demo-2.mp4",
-      alt: "Demo video 2",
+      alt: "EyeSpy side-by-side player comparison view",
       caption:
-        "Comparing two players shows the most relevant information at a glance while providing more details on the same page."
-    }
+        "Comparing two players shows the most relevant information at a glance while providing more details on the same page.",
+    },
   ],
   links: [
     {
@@ -86,12 +86,15 @@ export function SpeedrunAnalysisStory() {
                   Furthermore, a player's distributions were often skewed but hidden behind uniform error bars.
                   Converting these into violin plots made the insights much easier to grasp at a glance.
                 </p>
-                <img
-                  alt="EyeSpy violin plot design"
-                  className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
-                  loading="lazy"
-                  src="/images/eyespy-v2.avif"
-                />
+                <picture>
+                  <source srcSet="/images/eyespy-v2.avif" type="image/avif" />
+                  <img
+                    alt="EyeSpy violin plot design"
+                    className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
+                    loading="lazy"
+                    src="/images/eyespy-v2.jpg"
+                  />
+                </picture>
               </div>
             ),
           },
@@ -103,22 +106,28 @@ export function SpeedrunAnalysisStory() {
                   I also experimented with showing the same data as a Gantt chart by ordering the segments in the order they occur.
                   I expected these to be more intuitive but people struggled to interpret them if they weren't familiar with Gantt charts.
                 </p>
-                <img
-                  alt="EyeSpy Gantt chart with uncertainty gradient"
-                  className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
-                  loading="lazy"
-                  src="/images/eyespy-v3.avif"
-                />
+                <picture>
+                  <source srcSet="/images/eyespy-v3.avif" type="image/avif" />
+                  <img
+                    alt="EyeSpy Gantt chart with uncertainty gradient"
+                    className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
+                    loading="lazy"
+                    src="/images/eyespy-v3.jpg"
+                  />
+                </picture>
                 <p>
                   Testers further reported that they found the gradients indicating variance visually straining. 
                   Thus, I added toggles that let users switch between violin and Gantt views, with or without uncertainty.
                 </p>
-                <img
-                  alt="EyeSpy visualization toggles for uncertainty and chart type"
-                  className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
-                  loading="lazy"
-                  src="/images/eyespy-v4.avif"
+                <picture>
+                  <source srcSet="/images/eyespy-v4.avif" type="image/avif" />
+                  <img
+                    alt="EyeSpy visualization toggles for uncertainty and chart type"
+                    className="aspect-video w-full rounded-md border border-border object-cover object-top-left"
+                    loading="lazy"
+                    src="/images/eyespy-v4.jpg"
                   />
+                </picture>
               </div>
             ),
           },

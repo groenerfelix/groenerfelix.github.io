@@ -28,13 +28,13 @@ export const projects: ProjectEntry[] = [
     year: 2026,
     type: "coding",
     summary:
-      "Fetching player data from the official game API, running analyses, and presenting informative visualizations.",
+      "Pulls player timelines from the official MCSR Ranked API, computes strengths and weaknesses, and surfaces them in interactive plots.",
     keywords: [
       "React",
       "Tailwind",
       "Shadcn",
       "Python",
-      "Typescript",
+      "TypeScript",
       "Data Science",
       "API",
     ],
@@ -67,7 +67,7 @@ export const projects: ProjectEntry[] = [
     year: 2024,
     type: "publication",
     summary:
-      "Showed a variety of prompts in different user interface designs and queried people for their expectations.",
+      "Measured how different LLM UI treatments change people's expectations of model capability.",
     keywords: ["LLMs", "Expectations", "UI Design", "Human Participants"],
     projectType: "Conference Paper",
     authors: "F. Gröner and E.K. Chiou",
@@ -95,7 +95,7 @@ export const projects: ProjectEntry[] = [
     links: [
       {
         label: "Paper",
-        href: "https://dl-acm-org.ezproxy1.lib.asu.edu/doi/10.1145/3568294.3580122",
+        href: "https://doi.org/10.1145/3568294.3580122",
       },
     ],
   },
@@ -186,7 +186,7 @@ export const projects: ProjectEntry[] = [
       "Generative AI",
       "Full Stack",
       "Python",
-      "Typescript",
+      "TypeScript",
     ],
     projectType: "Full Stack Web App",
     authors: "F. Gröner, A. Verma, and J. Bronowitz",

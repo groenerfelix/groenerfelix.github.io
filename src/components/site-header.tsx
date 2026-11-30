@@ -1,14 +1,16 @@
+import { useEffect, useId, useRef, type MouseEvent } from "react"
 import { Menu, X } from "lucide-react"
 
+import { getRoutePath } from "@/hooks/use-path-route"
+import { shouldHandleClientNavigation } from "@/lib/client-nav"
 import { cn } from "@/lib/utils"
-import type { RouteId } from "@/types/content"
-import { Button } from "./ui/button"
-
+import type { NavigableRoute, RouteId } from "@/types/content"
 type SiteHeaderProps = {
   activeRoute: RouteId | null
   mobileMenuOpen: boolean
   onToggleMenu: () => void
-  onNavigate: (route: RouteId) => void
+  onCloseMenu: () => void
+  onNavigate: (route: NavigableRoute) => void
 }
 
 const links: { label: string; route: RouteId }[] = [
@@ -21,17 +23,50 @@ export function SiteHeader({
   activeRoute,
   mobileMenuOpen,
   onToggleMenu,
+  onCloseMenu,
   onNavigate,
 }: SiteHeaderProps) {
-  const mobileNavId = "site-mobile-navigation"
+  const mobileNavId = useId()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      return
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onCloseMenu()
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKeyDown)
+
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [mobileMenuOpen, onCloseMenu])
+
+  const handleNavClick =
+    (route: RouteId) => (event: MouseEvent<HTMLAnchorElement>) => {
+      if (!shouldHandleClientNavigation(event)) {
+        return
+      }
+
+      event.preventDefault()
+      onNavigate(route)
+    }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl select-none">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-12 py-4">
-        <button
+        <a
           className="group cursor-pointer text-left"
-          onClick={() => onNavigate("home")}
-          type="button"
+          href="/"
+          onClick={handleNavClick("home")}
         >
           <div className="text-sm leading-3 tracking-[0.2em] text-primary uppercase transition-all duration-300 group-hover:text-foreground">
             Felix Gr&ouml;ner
@@ -39,11 +74,11 @@ export function SiteHeader({
           <div className="text-sm text-muted-foreground transition-all duration-300 group-hover:brightness-120">
             Human-LLM Interaction Researcher
           </div>
-        </button>
+        </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
-            <button
+            <a
               key={link.route}
               aria-current={activeRoute === link.route ? "page" : undefined}
               className={cn(
@@ -52,28 +87,29 @@ export function SiteHeader({
                   ? "cursor-default text-primary"
                   : "cursor-pointer text-muted-foreground"
               )}
-              onClick={() => onNavigate(link.route)}
-              type="button"
+              href={getRoutePath(link.route)}
+              onClick={handleNavClick(link.route)}
             >
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
-        <Button
+        <button
+          ref={menuButtonRef}
           aria-controls={mobileNavId}
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation"
           className="inline-flex size-10 cursor-pointer items-center justify-center border border-white/10 text-foreground transition-colors hover:border-primary/50 hover:text-primary md:hidden"
           onClick={onToggleMenu}
-          variant="ghost"
+          type="button"
         >
           {mobileMenuOpen ? (
             <X className="size-4" />
           ) : (
             <Menu className="size-4" />
           )}
-        </Button>
+        </button>
       </div>
 
       {mobileMenuOpen ? (
@@ -81,9 +117,9 @@ export function SiteHeader({
           className="border-t border-white/8 px-5 py-3 md:hidden"
           id={mobileNavId}
         >
-          <nav className="flex flex-col gap-2">
+          <nav aria-label="Mobile" className="flex flex-col gap-2">
             {links.map((link) => (
-              <button
+              <a
                 key={link.route}
                 aria-current={activeRoute === link.route ? "page" : undefined}
                 className={cn(
@@ -92,11 +128,11 @@ export function SiteHeader({
                     ? "cursor-default text-primary"
                     : "cursor-pointer text-muted-foreground"
                 )}
-                onClick={() => onNavigate(link.route)}
-                type="button"
+                href={getRoutePath(link.route)}
+                onClick={handleNavClick(link.route)}
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </nav>
         </div>

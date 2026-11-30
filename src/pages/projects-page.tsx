@@ -165,6 +165,7 @@ export function ProjectsPage() {
               <Search className="text-primary/75" />
             </InputGroupAddon>
             <InputGroupInput
+              aria-label="Search projects"
               placeholder="Search title, summary, keywords, authors..."
               className="text-base!"
               onChange={(event) => setQuery(event.target.value)}

@@ -1,8 +1,10 @@
-import type { CSSProperties, MouseEvent } from "react"
+import type { CSSProperties } from "react"
 
+import { LazyVideo } from "@/components/lazy-video"
 import { StoryLinkButton, type StoryMetadata } from "@/components/story-layout"
-import { getAvifSource, useReducedMotion } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
+import { shouldHandleClientNavigation } from "@/lib/client-nav"
+import { getAvifSource } from "@/lib/utils"
 
 const mediaGradient = `
   linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,0.58) 90%, transparent 100%),
@@ -26,22 +28,13 @@ type FeaturedStory = {
 type FeaturedMedium = StoryMetadata["media"][number]
 
 function FeaturedMedia({ medium }: { medium: FeaturedMedium }) {
-  const reducedMotion = useReducedMotion()
-
   if (medium.filepath.endsWith(".mp4")) {
     return (
-      <video
-        aria-label={medium.alt}
-        autoPlay={!reducedMotion}
-        className="aspect-video w-full object-cover object-top"
-        controls={reducedMotion}
-        loop
-        muted
-        playsInline
+      <LazyVideo
+        alt={medium.alt}
+        src={medium.filepath}
         style={mediaFadeMaskStyle}
-      >
-        <source src={medium.filepath} type="video/mp4" />
-      </video>
+      />
     )
   }
 
@@ -53,22 +46,13 @@ function FeaturedMedia({ medium }: { medium: FeaturedMedium }) {
       <img
         alt={medium.alt}
         className="aspect-video w-full object-cover object-top"
+        height={720}
         loading="lazy"
         src={medium.filepath}
         style={mediaFadeMaskStyle}
+        width={1280}
       />
     </picture>
-  )
-}
-
-function shouldHandleClientNavigation(event: MouseEvent<HTMLAnchorElement>) {
-  return (
-    !event.defaultPrevented &&
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.altKey &&
-    !event.ctrlKey &&
-    !event.shiftKey
   )
 }
 
@@ -121,7 +105,7 @@ export function FeaturedWorkRow({
         </div>
       </div>
       <div>
-        <Separator className="max-w-[90%] mx-auto mb-1"/>
+        <Separator className="mx-auto mb-1 max-w-[90%]" />
         <FeaturedMedia medium={featuredMedium} />
       </div>
     </article>

@@ -1,5 +1,10 @@
 import type { ComponentType } from "react"
 
+import type { StoryMetadata } from "@/components/story-layout"
+import {
+  projectData as speedrunAnalysisData,
+  SpeedrunAnalysisStory,
+} from "@/stories/speedrun-analysis"
 import {
   projectData as tutorialGeneratorData,
   TutorialGeneratorStory,
@@ -8,11 +13,6 @@ import {
   projectData as zoteroExplorerData,
   ZoteroExplorerStory,
 } from "@/stories/zotero-explorer"
-import {
-  projectData as speedrunAnalysisData,
-  SpeedrunAnalysisStory
-} from "@/stories/speedrun-analysis"
-import type { StoryMetadata } from "@/components/story-layout"
 
 export type StoryEntry = {
   Component: ComponentType
@@ -36,15 +36,9 @@ function createStoryEntry(
 export const stories = [
   createStoryEntry(zoteroExplorerData, ZoteroExplorerStory),
   createStoryEntry(tutorialGeneratorData, TutorialGeneratorStory),
-  createStoryEntry(speedrunAnalysisData, SpeedrunAnalysisStory)
+  createStoryEntry(speedrunAnalysisData, SpeedrunAnalysisStory),
 ]
-
-export const storyRoutes = stories.map(({ path, slug }) => ({ path, slug }))
 
 export function getStoryBySlug(slug: string) {
   return stories.find((story) => story.slug === slug)
-}
-
-export function getStoryPath(slug: string) {
-  return getStoryBySlug(slug)?.path
 }

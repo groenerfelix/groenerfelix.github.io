@@ -9,8 +9,9 @@ import {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const projectData: StoryMetadata = {
-  title: "Designing a new way to inferface with my Zotero library",
-  description: "Exploring LLM transparency, traceability, and verifiability in complex research tasks.",
+  title: "Designing a new way to interface with my Zotero library",
+  description:
+    "An agent chat grounded in my curated papers, with citations you can open at the exact page.",
   date: "2026",
   projectId: "zotero-explorer",
   tags: ["LLM systems", "AI for research", "UX engineering"],
@@ -18,34 +19,17 @@ export const projectData: StoryMetadata = {
   media: [
     {
       filepath: "/images/zotero-explorer-demo-1.mp4",
-      alt: "Demo video 1",
+      alt: "Zotero explorer chat with model, tools, and context scope controls",
       caption:
-        "Users can set the model, tools, and context scope when sending a query."
+        "Users can set the model, tools, and context scope when sending a query.",
     },
     {
       filepath: "/images/zotero-explorer-demo-2.mp4",
-      alt: "Demo video 2",
+      alt: "Citation tooltip opening the PDF at the referenced page",
       caption:
-        "The LLM's references reveal a tooltip on hover and open the PDF at the cited page on click."
-    }
+        "The LLM's references reveal a tooltip on hover and open the PDF at the cited page on click.",
+    },
   ],
-  // links: [
-  //   {
-  //     cta: "Visit the web app and give it a try!",
-  //     buttonText: "Open the app",
-  //     href: "https://tutorial-generator.felixgroener.de/",
-  //   },
-  //   {
-  //     cta: "This project was presented at a Learning Engineering conference.",
-  //     buttonText: "Read the paper",
-  //     href: "https://lern.edtechbooks.org/lern_2026/lwftkgxnbu",
-  //   },
-  //   {
-  //     cta: "The code is available in my GitHub.",
-  //     buttonText: "See the code",
-  //     href: "https://github.com/groenerfelix/tutorial-generator-v2",
-  //   },
-  // ],
 }
 
 export function ZoteroExplorerStory() {
@@ -57,7 +41,7 @@ export function ZoteroExplorerStory() {
           Asking ChatGPT and even specialized tools like Consensus or Edison produced results of questionable quality and did not find the paper I was looking for.
         </p>
         <p>
-          To solve this, I built an agent chat interface that searches and reads the articles that I have curated throughout my academic carreer.
+          To solve this, I built an agent chat interface that searches and reads the articles that I have curated throughout my academic career.
         </p>
       </StorySection>
 
@@ -78,7 +62,7 @@ export function ZoteroExplorerStory() {
 
       <StoryTextPair
         heading="Prompting for transparency"
-        paragraph="The prompt engineering was informed by my prior research on LLM applications in intelligence analyis & reporting."
+        paragraph="The prompt engineering was informed by my prior research on LLM applications in intelligence analysis & reporting."
         boxes={[
           {
             title: "Intelligence analysis prompt excerpt",
@@ -108,7 +92,7 @@ export function ZoteroExplorerStory() {
             contents: (
               <div className="space-y-2">
                 <p>
-                  This prompt has been developed as part of a research project on the human-LLM interaction of intelligence analystis, funded by the Department of Homeland Security.
+                  This prompt has been developed as part of a research project on the human-LLM interaction of intelligence analysts, funded by the Department of Homeland Security.
                   We evaluated to what extent LLMs could follow the best reporting practices of the U.S. intelligence community and what effect that would have on people's reliance on LLM systems.
                 </p>
                 <p>

@@ -1,8 +1,11 @@
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
+import { ErrorBoundary } from "@/components/error-boundary"
 import { SiteHeader } from "@/components/site-header"
 import { LinkButton } from "@/components/ui/button"
+import { useDocumentMeta } from "@/hooks/use-document-meta"
 import { usePathRoute } from "@/hooks/use-path-route"
+import { shouldHandleClientNavigation } from "@/lib/client-nav"
 import { CvPage } from "@/pages/cv-page"
 import { LandingPage } from "@/pages/landing-page"
 import { ProjectsPage } from "@/pages/projects-page"
@@ -25,6 +28,10 @@ function NotFoundPage({ onNavigate }: { onNavigate: (route: RouteId) => void }) 
         <LinkButton
           href="/"
           onClick={(event) => {
+            if (!shouldHandleClientNavigation(event)) {
+              return
+            }
+
             event.preventDefault()
             onNavigate("home")
           }}
@@ -39,11 +46,36 @@ function NotFoundPage({ onNavigate }: { onNavigate: (route: RouteId) => void }) 
 function App() {
   const { route, navigate } = usePathRoute()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const previousRouteKeyRef = useRef<string | null>(null)
 
-  const handleNavigate = (nextRoute: NavigableRoute) => {
-    setMobileMenuOpen(false)
-    navigate(nextRoute)
-  }
+  useDocumentMeta(route)
+
+  const handleNavigate = useCallback(
+    (nextRoute: NavigableRoute) => {
+      setMobileMenuOpen(false)
+      navigate(nextRoute)
+    },
+    [navigate]
+  )
+
+  useEffect(() => {
+    const routeKey =
+      route.kind === "story"
+        ? `story:${route.slug}`
+        : route.kind === "not-found"
+          ? `not-found:${window.location.pathname}`
+          : route.kind
+
+    if (
+      previousRouteKeyRef.current !== null &&
+      previousRouteKeyRef.current !== routeKey
+    ) {
+      mainRef.current?.focus({ preventScroll: true })
+    }
+
+    previousRouteKeyRef.current = routeKey
+  }, [route])
 
   const activeRoute =
     route.kind === "home" || route.kind === "projects" || route.kind === "cv"
@@ -56,21 +88,36 @@ function App() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
+      <a
+        className="bg-primary text-primary-foreground focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:outline-none sr-only focus:not-sr-only"
+        href="#main-content"
+      >
+        Skip to content
+      </a>
+
       <SiteHeader
         activeRoute={activeRoute}
         mobileMenuOpen={mobileMenuOpen}
+        onCloseMenu={() => setMobileMenuOpen(false)}
         onNavigate={handleNavigate}
         onToggleMenu={() => setMobileMenuOpen((open) => !open)}
       />
 
-      <main className="relative z-10">
-        {route.kind === "home" ? (
-          <LandingPage onNavigate={handleNavigate} />
-        ) : null}
-        {route.kind === "projects" ? <ProjectsPage /> : null}
-        {route.kind === "cv" ? <CvPage /> : null}
-        {StoryComponent ? <StoryComponent /> : null}
-        {showNotFound ? <NotFoundPage onNavigate={handleNavigate} /> : null}
+      <main
+        className="relative z-10 outline-none"
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+      >
+        <ErrorBoundary>
+          {route.kind === "home" ? (
+            <LandingPage onNavigate={handleNavigate} />
+          ) : null}
+          {route.kind === "projects" ? <ProjectsPage /> : null}
+          {route.kind === "cv" ? <CvPage /> : null}
+          {StoryComponent ? <StoryComponent /> : null}
+          {showNotFound ? <NotFoundPage onNavigate={handleNavigate} /> : null}
+        </ErrorBoundary>
       </main>
 
       <footer className="relative z-10 mt-16 flex w-full flex-col items-center gap-2 border-t border-border py-4 text-sm text-muted-foreground">
@@ -80,7 +127,7 @@ function App() {
         >
           fgroener@asu.edu
         </a>
-        <p>Last updated in May 2026</p>
+        <p>Last updated in December 2026</p>
       </footer>
     </div>
   )

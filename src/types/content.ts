@@ -1,3 +1,5 @@
+import type { FC, ReactNode, SVGProps } from "react"
+
 export type RouteId = "home" | "projects" | "cv"
 export type StoryRoute = { kind: "story"; slug: string }
 export type NavigableRoute = RouteId | StoryRoute
@@ -8,7 +10,7 @@ export type AppRoute =
 
 export type SocialLink = {
   href: string
-  logo: React.FC<React.SVGProps<SVGSVGElement>>
+  logo: FC<SVGProps<SVGSVGElement>>
   label: string
   hideOnSmallScreens?: boolean
 }
@@ -40,6 +42,6 @@ export type TimelineEntry = {
   title: string
   org: string
   timespan: [string, string]
-  bullets: React.ReactNode[]
+  bullets: ReactNode[]
   keywords: string[]
 }

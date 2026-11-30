@@ -27,3 +27,6 @@ TODO.md
 
 # avif files are generated automatically on build
 *.avif
+
+# local uncompressed video backups
+public/images/_originals/

@@ -17,21 +17,21 @@ export const projectData: StoryMetadata = {
   media: [
     {
       filepath: "/images/tutorial-generator-demo-2.mp4",
-      alt: "Demo video 1",
+      alt: "Generated interactive tutorial page with learning-science-backed experiments",
       caption:
-        "Students learn better from interactive experiments. This app generates tutorial pages, with prompts backed by learning science."
+        "Students learn better from interactive experiments. This app generates tutorial pages, with prompts backed by learning science.",
     },
     {
       filepath: "/images/tutorial-generator-flow.jpg",
-      alt: "Tutorial generator workflow",
+      alt: "Tutorial generator LangGraph workflow diagram",
       caption:
-        "LangGraph orchestrates the workflow, including iterative refinement. It interfaces with the OpenAI and Gemini APIs for different tasks."
+        "LangGraph orchestrates the workflow, including iterative refinement. It interfaces with the OpenAI and Gemini APIs for different tasks.",
     },
     {
       filepath: "/images/tutorial-generator-demo-1.mp4",
-      alt: "Demo video 2",
+      alt: "Tutorial generator loading transparency and quality checks during generation",
       caption:
-        "The core UX challenges were to ensure generative AI code quality using linting and playwright, and making the loading process transparent to users."
+        "The core UX challenges were to ensure generative AI code quality using linting and playwright, and making the loading process transparent to users.",
     },
   ],
   links: [
