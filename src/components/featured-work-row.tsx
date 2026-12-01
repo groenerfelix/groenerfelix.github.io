@@ -4,6 +4,7 @@ import { LazyVideo } from "@/components/lazy-video"
 import { StoryLinkButton, type StoryMetadata } from "@/components/story-layout"
 import { Separator } from "@/components/ui/separator"
 import { shouldHandleClientNavigation } from "@/lib/client-nav"
+import { clickedOn, storyTrackLabel } from "@/lib/umami"
 import { getAvifSource } from "@/lib/utils"
 
 const mediaGradient = `
@@ -92,8 +93,9 @@ export function FeaturedWorkRow({
 
           <div className="flex flex-wrap gap-3">
             <StoryLinkButton
-              data-umami-event="open-story"
-              data-umami-event-slug={story.slug}
+              data-umami-event={clickedOn(
+                `Landing-Featured: ${storyTrackLabel(story.slug)}`
+              )}
               href={story.path}
               onClick={(event) => {
                 if (!shouldHandleClientNavigation(event)) {

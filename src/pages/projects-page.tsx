@@ -132,6 +132,7 @@ export function ProjectsPage() {
         </Entrance>
         <Entrance className="space-y-6" delay={0.28} y={10}>
           <FilterGroup
+            eventGroup="Type"
             label="Project type"
             options={[
               ...availableProjectTypes.map((projectType) => ({
@@ -152,6 +153,7 @@ export function ProjectsPage() {
           />
 
           <FilterGroup
+            eventGroup="Tag"
             label="Keywords"
             options={availableKeywords.map((keyword) => ({
               active: selectedKeywords.includes(keyword),

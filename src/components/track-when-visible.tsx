@@ -1,18 +1,19 @@
 import { useEffect, useRef, type ReactNode } from "react"
 
-import { trackEvent } from "@/lib/umami"
+import { scrolledTo, trackEvent } from "@/lib/umami"
 import { cn } from "@/lib/utils"
 
 type TrackWhenVisibleProps = {
   children: ReactNode
   className?: string
-  name: string
+  /** Target after "Scrolled to ", e.g. "Landing: Philosophy". */
+  target: string
 }
 
 export function TrackWhenVisible({
   children,
   className,
-  name,
+  target,
 }: TrackWhenVisibleProps) {
   const sentinelRef = useRef<HTMLDivElement>(null)
   const firedRef = useRef(false)
@@ -30,7 +31,7 @@ export function TrackWhenVisible({
         }
 
         firedRef.current = true
-        trackEvent(`scrolled-to-${name}`)
+        trackEvent(scrolledTo(target))
         observer.disconnect()
       },
       { threshold: 0 }
@@ -39,7 +40,7 @@ export function TrackWhenVisible({
     observer.observe(node)
 
     return () => observer.disconnect()
-  }, [name])
+  }, [target])
 
   return (
     <div className={cn(className)}>

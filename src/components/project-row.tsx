@@ -1,4 +1,9 @@
 import { LinkButton } from "@/components/ui/button"
+import {
+  clickedOn,
+  outboundTrackKind,
+  projectTrackLabel,
+} from "@/lib/umami"
 import type { ProjectEntry } from "@/types/content"
 
 type ProjectRowProps = {
@@ -37,8 +42,9 @@ export function ProjectRow({ project }: ProjectRowProps) {
           {project.links.map((link) => (
             <LinkButton
               key={link.label}
-              data-umami-event="outbound-project"
-              data-umami-event-label={link.label}
+              data-umami-event={clickedOn(
+                `Projects-${projectTrackLabel(project.id)}: ${outboundTrackKind(link.href, link.label)}`
+              )}
               href={link.href}
             >
               {link.label}

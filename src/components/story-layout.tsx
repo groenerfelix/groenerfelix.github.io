@@ -1,5 +1,12 @@
 import { ChevronDown } from "lucide-react"
-import { useId, useState, type ComponentProps, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { Entrance } from "@/components/entrance"
@@ -7,7 +14,23 @@ import { LazyVideo } from "@/components/lazy-video"
 import { TrackWhenVisible } from "@/components/track-when-visible"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import {
+  clickedOn,
+  humanizeKebab,
+  outboundTrackKind,
+  storyTrackLabel,
+} from "@/lib/umami"
 import { cn, easeOut, getAvifSource, useReducedMotion } from "@/lib/utils"
+
+const StoryAnalyticsContext = createContext<string | null>(null)
+
+function useStoryTrackLabel() {
+  const label = useContext(StoryAnalyticsContext)
+  if (!label) {
+    throw new Error("Story analytics components must render inside StoryFrame")
+  }
+  return label
+}
 
 type StoryLink = {
   buttonText: string
@@ -38,9 +61,11 @@ type StoryFrameProps = {
 }
 
 export function StoryFrame({ children, metadata }: StoryFrameProps) {
+  const trackLabel = storyTrackLabel(metadata.projectId)
+
   return (
-    <article className="mx-auto flex w-full max-w-360 flex-col px-4 py-24 md:px-16 md:py-32">
-      <TrackWhenVisible name="story-intro">
+    <StoryAnalyticsContext.Provider value={trackLabel}>
+      <article className="mx-auto flex w-full max-w-360 flex-col px-4 py-24 md:px-16 md:py-32">
         <Entrance>
           <div className="space-y-8">
             <div className="space-y-4">
@@ -54,15 +79,15 @@ export function StoryFrame({ children, metadata }: StoryFrameProps) {
             </p>
           </div>
         </Entrance>
-      </TrackWhenVisible>
-      <Entrance delay={0.32}>
-        <div className="mx-auto mt-20 w-full max-w-5xl space-y-20 md:mt-28 md:space-y-36">
-          {children}
-        </div>
-      </Entrance>
+        <Entrance delay={0.32}>
+          <div className="mx-auto mt-20 w-full max-w-5xl space-y-20 md:mt-28 md:space-y-36">
+            {children}
+          </div>
+        </Entrance>
 
-      {metadata.links ? <StoryLinkBar links={metadata.links} /> : null}
-    </article>
+        {metadata.links ? <StoryLinkBar links={metadata.links} /> : null}
+      </article>
+    </StoryAnalyticsContext.Provider>
   )
 }
 
@@ -81,8 +106,11 @@ export function StorySection({
   title,
   trackName,
 }: StorySectionProps) {
+  const storyLabel = useStoryTrackLabel()
+  const sectionLabel = humanizeKebab(trackName)
+
   return (
-    <TrackWhenVisible name={trackName}>
+    <TrackWhenVisible target={`Story-${storyLabel}: ${sectionLabel}`}>
       <section className={cn("grid gap-x-8 gap-y-8 md:grid-cols-2", className)}>
         <div className="space-y-3">
           {eyebrow ? (
@@ -264,8 +292,10 @@ export function StoryTextPair({
 }
 
 export function StoryLinkBar({ links }: { links: StoryLink[] }) {
+  const storyLabel = useStoryTrackLabel()
+
   return (
-    <TrackWhenVisible className="mt-32" name="story-links">
+    <TrackWhenVisible className="mt-32" target={`Story-${storyLabel}: CTA`}>
       <div className="mx-auto flex w-full flex-col items-stretch gap-8 sm:max-w-6xl sm:flex-row">
         {links.map((link, index) => (
           <div className="contents" key={link.href}>
@@ -275,8 +305,9 @@ export function StoryLinkBar({ links }: { links: StoryLink[] }) {
                 {link.cta}
               </span>
               <StoryLinkButton
-                data-umami-event="outbound-project"
-                data-umami-event-label={link.buttonText}
+                data-umami-event={clickedOn(
+                  `Story-${storyLabel}: ${outboundTrackKind(link.href, link.buttonText)}`
+                )}
                 href={link.href}
                 rel="noreferrer"
                 target="_blank"

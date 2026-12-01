@@ -7,6 +7,7 @@ import { StackLogoRow } from "@/components/stack-logo-row"
 import { StoryLinkButton } from "@/components/story-layout"
 import { TrackWhenVisible } from "@/components/track-when-visible"
 import { Separator } from "@/components/ui/separator"
+import { clickedOn, storyTrackLabel } from "@/lib/umami"
 import { stories } from "@/stories/registry"
 import type { NavigableRoute } from "@/types/content"
 
@@ -37,7 +38,10 @@ export function LandingPage({
         </section>
 
         {stories.map((story) => (
-          <TrackWhenVisible key={story.slug} name={`featured-${story.slug}`}>
+          <TrackWhenVisible
+            key={story.slug}
+            target={`Landing-Featured: ${storyTrackLabel(story.slug)}`}
+          >
             <FeaturedWorkRow
               onOpenStory={(slug) => onNavigate({ kind: "story", slug })}
               story={story}
@@ -47,11 +51,11 @@ export function LandingPage({
 
         <Separator className="mb-20 md:mb-32" orientation="horizontal" />
 
-        <TrackWhenVisible name="overview">
+        <TrackWhenVisible target="Landing: Philosophy">
           <OverviewGraphics />
         </TrackWhenVisible>
 
-        <TrackWhenVisible name="landing-ctas">
+        <TrackWhenVisible target="Landing: CTA">
           <section className="my-20 space-y-8 md:my-32" id="next">
             <h2 className="text-center text-3xl font-medium tracking-tighter sm:text-4xl">
               Where to go next
@@ -62,8 +66,7 @@ export function LandingPage({
                   Browse a complete list of my projects and publications.
                 </span>
                 <StoryLinkButton
-                  data-umami-event="cta-projects"
-                  data-umami-event-location="landing-bottom"
+                  data-umami-event={clickedOn("Landing-CTA: Projects")}
                   href="/projects"
                   onClick={(event) => {
                     event.preventDefault()
@@ -79,8 +82,7 @@ export function LandingPage({
                   See my academic background and work history.
                 </span>
                 <StoryLinkButton
-                  data-umami-event="cta-cv"
-                  data-umami-event-location="landing-bottom"
+                  data-umami-event={clickedOn("Landing-CTA: CV")}
                   href="/cv"
                   onClick={(event) => {
                     event.preventDefault()

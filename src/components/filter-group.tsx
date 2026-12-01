@@ -1,11 +1,14 @@
+import { clickedOn } from "@/lib/umami"
 import { cn } from "@/lib/utils"
 
 type FilterGroupProps = {
   label: string
+  /** Short group key baked into the event name, e.g. "Type" or "Keyword". */
+  eventGroup: string
   options: { label: string; active: boolean; onClick: () => void }[]
 }
 
-export function FilterGroup({ label, options }: FilterGroupProps) {
+export function FilterGroup({ eventGroup, label, options }: FilterGroupProps) {
   const labelId = `filter-${label.toLowerCase().replace(/\s+/g, "-")}`
 
   return (
@@ -31,9 +34,9 @@ export function FilterGroup({ label, options }: FilterGroupProps) {
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground"
             )}
-            data-umami-event="projects-filter"
-            data-umami-event-group={label}
-            data-umami-event-value={option.label}
+            data-umami-event={clickedOn(
+              `Projects-${eventGroup}: ${option.label}`
+            )}
             onClick={option.onClick}
             type="button"
           >

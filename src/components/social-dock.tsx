@@ -1,7 +1,8 @@
 import { useRef, useState } from "react"
 import { motion } from "motion/react"
-import { cn, useReducedMotion, easeOut } from "@/lib/utils"
 import { socialLinks } from "@/data/social"
+import { clickedOn } from "@/lib/umami"
+import { cn, useReducedMotion, easeOut } from "@/lib/utils"
 
 const dockVariants = {
   hidden: {},
@@ -64,14 +65,6 @@ export function SocialDock({ delay = 0 }: { delay?: number }) {
         const iconScale = 1 + intensity * 0.9
         const labelScale = 1 + intensity * 0.12
         const lift = intensity * -8
-        const isCvDownload = link.label === "CV PDF"
-        const isMailto = /^(mailto|tel):/i.test(link.href)
-        const umamiEvent = isCvDownload
-          ? "cv-pdf-download"
-          : isMailto
-            ? "mailto"
-            : `social-${link.label.toLowerCase()}`
-
         return (
           <motion.a
             key={link.label}
@@ -82,10 +75,7 @@ export function SocialDock({ delay = 0 }: { delay?: number }) {
               "group cursor-pointer flex-col items-center justify-center gap-y-1 text-muted-foreground hover:text-primary",
               link.hideOnSmallScreens ? "hidden sm:flex" : "flex"
             )}
-            data-umami-event={umamiEvent}
-            data-umami-event-location={
-              isCvDownload || isMailto ? "landing-hero" : undefined
-            }
+            data-umami-event={clickedOn(`Landing-Social: ${link.label}`)}
             href={link.href}
             rel={opensInNewTab ? "noreferrer" : undefined}
             target={opensInNewTab ? "_blank" : undefined}

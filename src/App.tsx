@@ -6,6 +6,7 @@ import { LinkButton } from "@/components/ui/button"
 import { useDocumentMeta } from "@/hooks/use-document-meta"
 import { usePathRoute } from "@/hooks/use-path-route"
 import { shouldHandleClientNavigation } from "@/lib/client-nav"
+import { clickedOn } from "@/lib/umami"
 import { CvPage } from "@/pages/cv-page"
 import { LandingPage } from "@/pages/landing-page"
 import { ProjectsPage } from "@/pages/projects-page"
@@ -123,8 +124,7 @@ function App() {
       <footer className="relative z-10 mt-16 flex w-full flex-col items-center gap-2 border-t border-border py-4 text-sm text-muted-foreground">
         <a
           className="cursor-pointer transition-colors hover:text-foreground"
-          data-umami-event="mailto"
-          data-umami-event-location="footer"
+          data-umami-event={clickedOn("Footer: Email")}
           href="mailto:fgroener@asu.edu"
         >
           fgroener@asu.edu

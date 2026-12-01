@@ -6,6 +6,7 @@ import { SegmentedToggle } from "@/components/segmented-toggle"
 import { TimelineRow } from "@/components/timeline-row"
 import { educationEntries, workEntries, cvDownloadLink } from "@/data/cv"
 import { LinkButton } from "@/components/ui/button"
+import { clickedOn } from "@/lib/umami"
 import { useReducedMotion } from "@/lib/utils"
 
 type CvTrack = "degrees" | "work"
@@ -26,8 +27,7 @@ export function CvPage() {
         </p>
         <p>
           <LinkButton
-            data-umami-event="cv-pdf-download"
-            data-umami-event-location="cv-page"
+            data-umami-event={clickedOn("CV: PDF")}
             href={cvDownloadLink.href}
             iconClassName="size-5"
           >
