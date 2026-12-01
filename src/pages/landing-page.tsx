@@ -24,7 +24,7 @@ export function LandingPage({
         <section className="mb-16 space-y-8" id="mission">
           <Entrance delay={1.35} y={10}>
             <h2 className="mt-16 mb-6 text-center text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl md:mt-32 md:mb-8">
-              I design and develop <b>trustworthy</b> and <b>intuitive</b> user
+              I design and develop <b>intuitive</b> and <b>trustworthy</b> user
               experiences for AI applications
             </h2>
             <p className="mx-auto max-w-4xl text-center text-xl tracking-tight text-balance text-muted-foreground sm:text-2xl">
@@ -45,7 +45,7 @@ export function LandingPage({
           </TrackWhenVisible>
         ))}
 
-        <Separator className="my-20 md:my-32" orientation="horizontal" />
+        <Separator className="mb-20 md:mb-32" orientation="horizontal" />
 
         <TrackWhenVisible name="overview">
           <OverviewGraphics />

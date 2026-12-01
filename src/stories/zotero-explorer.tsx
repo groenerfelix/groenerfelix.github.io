@@ -10,7 +10,7 @@ import {
 export const projectData: StoryMetadata = {
   title: "Designing a new way to interface with my Zotero library",
   description:
-    "An agent chat grounded in my curated papers, with citations you can open at the exact page.",
+    "An agent chat grounded in my curated papers, with citations that open the exact page.",
   date: "2026",
   projectId: "zotero-explorer",
   tags: ["LLM systems", "AI for research", "UX engineering"],

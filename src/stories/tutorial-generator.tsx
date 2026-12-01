@@ -36,7 +36,7 @@ export const projectData: StoryMetadata = {
   ],
   links: [
     {
-      cta: "Visit the web app and give it a try!",
+      cta: "Try out the proof-of-concept app!",
       buttonText: "Open the app",
       href: "https://tutorial-generator.felixgroener.de/",
     },

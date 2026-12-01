@@ -368,7 +368,7 @@ export const projects: ProjectEntry[] = [
     id: "llm-likeness",
     title:
       "What degree of likeness is needed to support conclusions drawn from LLM-simulated participants in psychological research?",
-    year: 2026,
+    year: 2027,
     type: "publication",
     summary:
       "Proposes two dimensions of verification that could establish the validity of LLM-simulated participants in psychological research.",
