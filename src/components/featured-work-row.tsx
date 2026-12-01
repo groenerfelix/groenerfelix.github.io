@@ -92,6 +92,8 @@ export function FeaturedWorkRow({
 
           <div className="flex flex-wrap gap-3">
             <StoryLinkButton
+              data-umami-event="open-story"
+              data-umami-event-slug={story.slug}
               href={story.path}
               onClick={(event) => {
                 if (!shouldHandleClientNavigation(event)) {

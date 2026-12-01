@@ -65,6 +65,8 @@ export function SiteHeader({
       <div className="mx-auto flex max-w-7xl items-center justify-between px-12 py-4">
         <a
           className="group cursor-pointer text-left"
+          data-umami-event="nav-home"
+          data-umami-event-location="header-brand"
           href="/"
           onClick={handleNavClick("home")}
         >
@@ -87,6 +89,8 @@ export function SiteHeader({
                   ? "cursor-default text-primary"
                   : "cursor-pointer text-muted-foreground"
               )}
+              data-umami-event={`nav-${link.route}`}
+              data-umami-event-location="header"
               href={getRoutePath(link.route)}
               onClick={handleNavClick(link.route)}
             >
@@ -128,6 +132,8 @@ export function SiteHeader({
                     ? "cursor-default text-primary"
                     : "cursor-pointer text-muted-foreground"
                 )}
+                data-umami-event={`nav-${link.route}`}
+                data-umami-event-location="mobile"
                 href={getRoutePath(link.route)}
                 onClick={handleNavClick(link.route)}
               >

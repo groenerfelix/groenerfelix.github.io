@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react"
 
 import { Entrance } from "@/components/entrance"
 import { LazyVideo } from "@/components/lazy-video"
+import { TrackWhenVisible } from "@/components/track-when-visible"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { cn, easeOut, getAvifSource, useReducedMotion } from "@/lib/utils"
@@ -39,26 +40,28 @@ type StoryFrameProps = {
 export function StoryFrame({ children, metadata }: StoryFrameProps) {
   return (
     <article className="mx-auto flex w-full max-w-360 flex-col px-4 py-24 md:px-16 md:py-32">
-      <Entrance>
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
-              {metadata.title}
-            </h1>
-          </div>
+      <TrackWhenVisible name="story-intro">
+        <Entrance>
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
+                {metadata.title}
+              </h1>
+            </div>
 
-          <p className="max-w-2xl text-xl leading-8 tracking-tight text-balance text-muted-foreground sm:text-2xl">
-            {metadata.description}
-          </p>
-        </div>
-      </Entrance>
+            <p className="max-w-2xl text-xl leading-8 tracking-tight text-balance text-muted-foreground sm:text-2xl">
+              {metadata.description}
+            </p>
+          </div>
+        </Entrance>
+      </TrackWhenVisible>
       <Entrance delay={0.32}>
         <div className="mx-auto mt-20 w-full max-w-5xl space-y-20 md:mt-28 md:space-y-36">
           {children}
         </div>
       </Entrance>
 
-      {metadata.links && <StoryLinkBar links={metadata.links} />}
+      {metadata.links ? <StoryLinkBar links={metadata.links} /> : null}
     </article>
   )
 }
@@ -68,6 +71,7 @@ type StorySectionProps = {
   className?: string
   eyebrow?: string
   title: string
+  trackName: string
 }
 
 export function StorySection({
@@ -75,23 +79,26 @@ export function StorySection({
   className,
   eyebrow,
   title,
+  trackName,
 }: StorySectionProps) {
   return (
-    <section className={cn("grid gap-x-8 gap-y-8 md:grid-cols-2", className)}>
-      <div className="space-y-3">
-        {eyebrow ? (
-          <p className="text-sm tracking-[0.2em] text-primary uppercase">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h2 className="text-2xl font-semibold tracking-tight text-balance text-foreground">
-          {title}
-        </h2>
-      </div>
-      <div className="space-y-6 text-lg leading-8 text-pretty text-muted-foreground">
-        {children}
-      </div>
-    </section>
+    <TrackWhenVisible name={trackName}>
+      <section className={cn("grid gap-x-8 gap-y-8 md:grid-cols-2", className)}>
+        <div className="space-y-3">
+          {eyebrow ? (
+            <p className="text-sm tracking-[0.2em] text-primary uppercase">
+              {eyebrow}
+            </p>
+          ) : null}
+          <h2 className="text-2xl font-semibold tracking-tight text-balance text-foreground">
+            {title}
+          </h2>
+        </div>
+        <div className="space-y-6 text-lg leading-8 text-pretty text-muted-foreground">
+          {children}
+        </div>
+      </section>
+    </TrackWhenVisible>
   )
 }
 
@@ -258,7 +265,7 @@ export function StoryTextPair({
 
 export function StoryLinkBar({ links }: { links: StoryLink[] }) {
   return (
-    <div className="mt-32">
+    <TrackWhenVisible className="mt-32" name="story-links">
       <div className="mx-auto flex w-full flex-col items-stretch gap-8 sm:max-w-6xl sm:flex-row">
         {links.map((link, index) => (
           <div className="contents" key={link.href}>
@@ -268,6 +275,8 @@ export function StoryLinkBar({ links }: { links: StoryLink[] }) {
                 {link.cta}
               </span>
               <StoryLinkButton
+                data-umami-event="outbound-project"
+                data-umami-event-label={link.buttonText}
                 href={link.href}
                 rel="noreferrer"
                 target="_blank"
@@ -278,7 +287,7 @@ export function StoryLinkBar({ links }: { links: StoryLink[] }) {
           </div>
         ))}
       </div>
-    </div>
+    </TrackWhenVisible>
   )
 }
 

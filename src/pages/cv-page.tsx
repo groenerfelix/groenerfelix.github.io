@@ -25,7 +25,12 @@ export function CvPage() {
           A timeline of my academic background and professional experience.
         </p>
         <p>
-          <LinkButton href={cvDownloadLink.href} iconClassName="size-5">
+          <LinkButton
+            data-umami-event="cv-pdf-download"
+            data-umami-event-location="cv-page"
+            href={cvDownloadLink.href}
+            iconClassName="size-5"
+          >
             Open my CV as a PDF
           </LinkButton>
         </p>

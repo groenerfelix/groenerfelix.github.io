@@ -56,7 +56,11 @@ export const projectData: StoryMetadata = {
 export function TutorialGeneratorStory() {
   return (
     <StoryFrame metadata={projectData}>
-      <StorySection eyebrow="Purpose" title="Using AI to make learning affordable, effective, personalized, and convenient">
+      <StorySection
+        eyebrow="Purpose"
+        title="Using AI to make learning affordable, effective, personalized, and convenient"
+        trackName="purpose"
+      >
         <p>
           Learning science has shown that students learn better when they engage with material on a deeper cognitive level.
           One of the best ways is to learn by experimenting, where learners can manipulate a concept instead of only reading about it. 
@@ -68,7 +72,11 @@ export function TutorialGeneratorStory() {
 
       <StoryMedia medium={projectData.media[0]} />
 
-      <StorySection eyebrow="Technical Challenge" title="Ensuring UX quality in the pipeline">
+      <StorySection
+        eyebrow="Technical Challenge"
+        title="Ensuring UX quality in the pipeline"
+        trackName="technical-challenge"
+      >
         <p>
           A single prompt covering pedagogical, usability, and coding guidelines often overwhelmed the LLM.
           Thus, the first step was to separate these steps into a <i>LangGraph</i> pipeline.
@@ -139,7 +147,11 @@ export function TutorialGeneratorStory() {
         ]}
       />
 
-      <StorySection eyebrow="UX Challenge" title="Creating an understanding for loading processes">
+      <StorySection
+        eyebrow="UX Challenge"
+        title="Creating an understanding for loading processes"
+        trackName="ux-challenge"
+      >
         <p>
           A recurring issue of UX design is giving instantaneous feedback to user inputs to clear up any uncertainty whether an action was successful. For LLM workflows that can take minutes, the app should be transparent about the expected duration justify it.
         </p>
@@ -150,7 +162,11 @@ export function TutorialGeneratorStory() {
 
       <StoryMedia medium={projectData.media[2]} />
 
-      <StorySection eyebrow="Future Plans" title="A pathway towards generative UI">
+      <StorySection
+        eyebrow="Future Plans"
+        title="A pathway towards generative UI"
+        trackName="future-plans"
+      >
         <p>
           This project has shown how generative AI can provide value to learners but I believe that this is only the first step.
           While interactive websites already allow visitors to engage with a topic at a deeper cognitive level, it is still a static website.

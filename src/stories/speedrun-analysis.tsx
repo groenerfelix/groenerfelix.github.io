@@ -40,7 +40,11 @@ export const projectData: StoryMetadata = {
 export function SpeedrunAnalysisStory() {
   return (
     <StoryFrame metadata={projectData}>
-      <StorySection eyebrow="Problem Statement" title="Making complex data easily digestible">
+      <StorySection
+        eyebrow="Problem Statement"
+        title="Making complex data easily digestible"
+        trackName="problem-statement"
+      >
         <p>
           It can be very difficult for players to identify objective patterns in their own gameplay.
           Minecraft speedruns in particular produce a lot of data due to the randomness of the world generation.
@@ -53,7 +57,11 @@ export function SpeedrunAnalysisStory() {
 
       <StoryMedia medium={projectData.media[0]} />
 
-      <StorySection eyebrow="UX Challenge" title="Putting the right plots in the right place">
+      <StorySection
+        eyebrow="UX Challenge"
+        title="Putting the right plots in the right place"
+        trackName="ux-challenge"
+      >
         <p>
           Data aggreation and analysis platforms always face the issue of making the data digestible and insightful.
           I put great consideration into the plot types and made sure they produce a useful narrative.
@@ -134,7 +142,11 @@ export function SpeedrunAnalysisStory() {
         ]}
       />
 
-      <StorySection eyebrow="Fun Design" title="Memorable microinteractions">
+      <StorySection
+        eyebrow="Fun Design"
+        title="Memorable microinteractions"
+        trackName="fun-design"
+      >
         <p>
           Another focus of this project was to capture an audience with subtle yet fun microinteractions. Pages and plots have entrance animations.
           The stats and rank selector panel have playful animations on hover.

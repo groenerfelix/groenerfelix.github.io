@@ -52,6 +52,8 @@ export function InterestCheckboxGroup({
                     ? "border-primary bg-primary text-primary-foreground hover:bg-primary/75"
                     : "border-border bg-background/55 text-muted-foreground hover:border-primary/45 hover:bg-accent hover:text-foreground"
                 )}
+                data-umami-event="projects-interest"
+                data-umami-event-value={option.value}
                 onClick={() => onToggle(option.value)}
                 type="button"
               >

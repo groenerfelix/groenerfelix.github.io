@@ -123,6 +123,8 @@ function App() {
       <footer className="relative z-10 mt-16 flex w-full flex-col items-center gap-2 border-t border-border py-4 text-sm text-muted-foreground">
         <a
           className="cursor-pointer transition-colors hover:text-foreground"
+          data-umami-event="mailto"
+          data-umami-event-location="footer"
           href="mailto:fgroener@asu.edu"
         >
           fgroener@asu.edu

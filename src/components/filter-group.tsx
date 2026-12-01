@@ -31,6 +31,9 @@ export function FilterGroup({ label, options }: FilterGroupProps) {
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground"
             )}
+            data-umami-event="projects-filter"
+            data-umami-event-group={label}
+            data-umami-event-value={option.label}
             onClick={option.onClick}
             type="button"
           >

@@ -35,7 +35,12 @@ export function ProjectRow({ project }: ProjectRowProps) {
 
         <div className="flex flex-wrap gap-5 pt-1">
           {project.links.map((link) => (
-            <LinkButton key={link.label} href={link.href}>
+            <LinkButton
+              key={link.label}
+              data-umami-event="outbound-project"
+              data-umami-event-label={link.label}
+              href={link.href}
+            >
               {link.label}
             </LinkButton>
           ))}

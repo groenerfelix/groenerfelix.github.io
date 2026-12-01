@@ -64,6 +64,13 @@ export function SocialDock({ delay = 0 }: { delay?: number }) {
         const iconScale = 1 + intensity * 0.9
         const labelScale = 1 + intensity * 0.12
         const lift = intensity * -8
+        const isCvDownload = link.label === "CV PDF"
+        const isMailto = /^(mailto|tel):/i.test(link.href)
+        const umamiEvent = isCvDownload
+          ? "cv-pdf-download"
+          : isMailto
+            ? "mailto"
+            : `social-${link.label.toLowerCase()}`
 
         return (
           <motion.a
@@ -75,6 +82,10 @@ export function SocialDock({ delay = 0 }: { delay?: number }) {
               "group cursor-pointer flex-col items-center justify-center gap-y-1 text-muted-foreground hover:text-primary",
               link.hideOnSmallScreens ? "hidden sm:flex" : "flex"
             )}
+            data-umami-event={umamiEvent}
+            data-umami-event-location={
+              isCvDownload || isMailto ? "landing-hero" : undefined
+            }
             href={link.href}
             rel={opensInNewTab ? "noreferrer" : undefined}
             target={opensInNewTab ? "_blank" : undefined}

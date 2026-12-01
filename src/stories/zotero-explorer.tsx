@@ -34,7 +34,11 @@ export const projectData: StoryMetadata = {
 export function ZoteroExplorerStory() {
   return (
     <StoryFrame metadata={projectData}>
-      <StorySection eyebrow="Purpose" title="I needed an AI assistant grounded in my library">
+      <StorySection
+        eyebrow="Purpose"
+        title="I needed an AI assistant grounded in my library"
+        trackName="purpose"
+      >
         <p>
           A common use case is that I remember reading a paper that made an argument, but not remembering which one. 
           Asking ChatGPT and even specialized tools like Consensus or Edison produced results of questionable quality and did not find the paper I was looking for.
@@ -46,7 +50,11 @@ export function ZoteroExplorerStory() {
 
       <StoryMedia medium={projectData.media[0]} />
 
-      <StorySection eyebrow="Design Choices" title="Putting transparency and verifiability first">
+      <StorySection
+        eyebrow="Design Choices"
+        title="Putting transparency and verifiability first"
+        trackName="design-choices"
+      >
         <p>
           The core UI challenge and goal were to provide details about the system state and model reasoning without overwhelming the user.
           The design achieves this by hiding details in collapsed tool call boxes and tooltips for sources.
@@ -108,7 +116,11 @@ export function ZoteroExplorerStory() {
         ]}
       />
 
-      <StorySection eyebrow="Usability" title="Control and convenience">
+      <StorySection
+        eyebrow="Usability"
+        title="Control and convenience"
+        trackName="usability"
+      >
         <p>
           Another challenge was to fit all necessary elements into one view to avoid the need for context switching.
           I solved this by placing the core panels into resizable containers which let the user decide on what to focus. 
