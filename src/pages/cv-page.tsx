@@ -48,6 +48,7 @@ export function CvPage() {
                 value: "work",
               },
             ]}
+            trackPrefix="CV"
             value={track}
           />
         </Entrance>

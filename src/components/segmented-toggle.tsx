@@ -7,6 +7,7 @@ import {
 } from "motion/react"
 import type { LucideIcon } from "lucide-react"
 
+import { clickedOn } from "@/lib/umami"
 import { cn, useReducedMotion } from "@/lib/utils"
 
 export type SegmentedOption<T extends string> = {
@@ -20,6 +21,8 @@ type SegmentedToggleProps<T extends string> = {
   value: T
   onChange: (value: T) => void
   options: SegmentedOption<T>[]
+  /** When set, each option click fires `Clicked on {trackPrefix}: {label}`. */
+  trackPrefix?: string
 }
 
 type SegmentedToggleOptionProps<T extends string> = {
@@ -31,6 +34,7 @@ type SegmentedToggleOptionProps<T extends string> = {
   onHoverChange: (value: T | null) => void
   option: SegmentedOption<T>
   reducedMotion: boolean
+  trackPrefix?: string
 }
 
 function SegmentedToggleOption<T extends string>({
@@ -42,6 +46,7 @@ function SegmentedToggleOption<T extends string>({
   onHoverChange,
   option,
   reducedMotion,
+  trackPrefix,
 }: SegmentedToggleOptionProps<T>) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const shineX = useMotionValue(0)
@@ -76,6 +81,11 @@ function SegmentedToggleOption<T extends string>({
           ? "cursor-default text-primary-foreground"
           : "cursor-pointer text-muted-foreground hover:text-foreground"
       )}
+      data-umami-event={
+        trackPrefix
+          ? clickedOn(`${trackPrefix}: ${option.label}`)
+          : undefined
+      }
       onBlur={() => {
         onHoverChange(null)
       }}
@@ -203,6 +213,7 @@ export function SegmentedToggle<T extends string>({
   value,
   onChange,
   options,
+  trackPrefix,
 }: SegmentedToggleProps<T>) {
   const reducedMotion = useReducedMotion()
   const id = useId().replace(/:/g, "")
@@ -241,6 +252,7 @@ export function SegmentedToggle<T extends string>({
                 onHoverChange={setHoveredValue}
                 option={option}
                 reducedMotion={reducedMotion}
+                trackPrefix={trackPrefix}
               />
             )
           })}
