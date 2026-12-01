@@ -1,5 +1,3 @@
-import { projects } from "@/data/projects"
-
 /** Umami truncates event names beyond this length. */
 export const UMAMI_EVENT_NAME_MAX = 50
 
@@ -13,9 +11,13 @@ const STORY_TRACK_LABELS: Record<string, string> = {
   "speedrun-analysis": "Speedrun",
 }
 
-const PROJECT_TRACK_LABELS = buildProjectTrackLabels(
-  projects.map((project) => project.id)
-)
+/** Overrides for project ids whose first segments collide or truncate badly. */
+const PROJECT_TRACK_LABELS: Record<string, string> = {
+  "llm-transparency-and-verification-behavior": "Transparency Study",
+  "llm-transparency-verification-talk": "Transparency Talk",
+  "engineering-approaches-human-llm-interaction": "Eng Approaches",
+  "engineering-approaches-human-llm-interaction-poster": "Eng Poster",
+}
 
 export function trackEvent(
   name: string,
@@ -84,43 +86,6 @@ function fitProjectLabel(label: string) {
   }
 
   return label.slice(0, PROJECT_LABEL_MAX).trim()
-}
-
-function buildProjectTrackLabels(ids: string[]) {
-  const labels: Record<string, string> = {}
-  const used = new Set<string>()
-
-  for (const id of ids) {
-    const parts = id.split("-")
-    const candidates = [
-      titleCaseWords(parts.slice(0, 2)),
-      titleCaseWords(parts.slice(0, 3)),
-      titleCaseWords([...parts.slice(0, 2), parts.at(-1) ?? ""]),
-      titleCaseWords(parts),
-    ]
-
-    let label = fitProjectLabel(candidates[0] ?? id)
-    for (const candidate of candidates) {
-      const fitted = fitProjectLabel(candidate)
-      if (!used.has(fitted)) {
-        label = fitted
-        break
-      }
-    }
-
-    if (used.has(label)) {
-      let suffix = 2
-      while (used.has(fitProjectLabel(`${label} ${suffix}`))) {
-        suffix += 1
-      }
-      label = fitProjectLabel(`${label} ${suffix}`)
-    }
-
-    used.add(label)
-    labels[id] = label
-  }
-
-  return labels
 }
 
 function clampEventName(name: string) {
